@@ -1,0 +1,45 @@
+{
+ "name_font": [
+  "Marcellus-Regular.ttf",
+  null
+ ],
+ "name_box": [
+  471.0,
+  640.0,
+  1547,
+  742.5
+ ],
+ "sub_font": [
+  "Montserrat-VF.ttf",
+  500
+ ],
+ "sub_box": [
+  574.5,
+  790,
+  1440.0,
+  831
+ ],
+ "ring_c": [
+  259,
+  737
+ ],
+ "ring_r": 108,
+ "ring_w": 13.7,
+ "mono_font": [
+  "Marcellus-Regular.ttf",
+  null
+ ],
+ "mono_axis": 259,
+ "mono_gap": 19.5,
+ "mono_top": 712.0,
+ "mono_h": 68.5,
+ "mark": "dot",
+ "mark_c": [
+  259.8,
+  682.8
+ ],
+ "mark_r": 19.5,
+ "name_stroke": 7.5,
+ "sub_stroke": 0,
+ "mono_stroke": 6
+}

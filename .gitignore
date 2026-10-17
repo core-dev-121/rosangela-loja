@@ -1,0 +1,9 @@
+# Local WordPress install (core, plugins, SQLite database with test orders) — rebuilt by loja/blueprint.json + loja/setup
+loja/site/
+# Build outputs
+loja/deploy/
+loja/telas/
+esboco.rar
+politicas/_print.html
+__pycache__/
+*.pyc

@@ -1,0 +1,46 @@
+# Rosangela Óptica e Relojoaria — WooCommerce store
+
+WordPress 7.1 + WooCommerce 11.2, custom theme `rosangela`, pt_BR, BRL.
+
+## Folders
+
+| Path | What it is |
+| --- | --- |
+| `theme/rosangela/` | The theme (templates, CSS, JS, logos). |
+| `setup/setup.php` | Idempotent setup: settings, pages, policies, categories, attributes, 12 example products, menus, shipping, test payment. Uses `setup/images/` and `setup/content/`. |
+| `deploy/rosangela-tema.zip` | Theme ready to upload (Aparência > Temas > Adicionar novo > Enviar tema). |
+| `deploy/rosangela-setup.zip` | `setup/` folder to upload to the server for `wp eval-file`. |
+| `site/` | Local WordPress install (SQLite). Local only, never deploy. |
+| `mu/rosangela-dev.php` | Local helper: `/?rosangela_setup=1` runs the setup. Local only, never deploy. |
+| `telas/` | Screenshots (desktop + phone) to send to the client. |
+
+## Run locally
+
+```sh
+./serve.sh          # http://127.0.0.1:9480 (WordPress Playground, no PHP/MySQL install needed)
+```
+
+Re-run the setup after changing it: open `http://127.0.0.1:9480/?rosangela_setup=1` while logged in (the server auto-logs in).
+
+## Deploy to Hostinger
+
+1. Install WordPress from hPanel, language Português (Brasil).
+2. Plugins: install and activate **WooCommerce** and **Brazilian Market on WooCommerce** (`woocommerce-extra-checkout-fields-for-brazil`).
+3. Upload `deploy/rosangela-tema.zip` and activate it.
+4. Upload `rosangela-setup.zip` to the server, unzip, and run over SSH: `wp eval-file setup/setup.php`.
+5. Keep WooCommerce "em breve" (coming soon) mode on until launch (WooCommerce > Configurações > Visibilidade do site). The setup turns it off; turn it back on in production.
+
+## Store details the client can edit
+
+Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.
+
+## Before launch (still open)
+
+- **Real products:** delete everything tagged `exemplo` (Produtos > filtrar por tag) and import the catalog from the ERP export (CSV) or the API integration.
+- **Payments:** install the Mercado Pago plugin, enter the credentials, enable Pix / crédito / débito / boleto, then **disable** "Pedido de teste" (cheque gateway).
+  - Pix discount: the theme applies the Pix % as a negative fee when the chosen gateway id contains `pix`. If the Mercado Pago plugin's own Pix discount is also set, the discount is applied twice — use only one (filter `rosangela_apply_pix_discount`).
+  - Installments shown on the site (`10x sem juros`, min R$ 50) are display only. They must match what is configured in the Mercado Pago account.
+- **Shipping:** "Envio pelos Correios (valor provisório)" is a flat R$ 35. Replace with real Correios rates (e.g. Melhor Envio plugin). Free-shipping threshold still unknown.
+- **Policies:** bracketed items (store e-mail, warranties, free-shipping value) await the client and their accountant.
+- **Autenticidade page:** describes certificate + serial number on the invoice; confirm the store really does this for every watch.
+- **ERP integration (Amazônia Sistemas):** waiting for API docs from the client's IT technician. Not in the current price.

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "setSiteOptions", "options": { "blogname": "Rosangela Óptica e Relojoaria", "blogdescription": "Desde 2001, eternizando momentos", "timezone_string": "America/Cuiaba", "date_format": "d/m/Y", "time_format": "H:i", "permalink_structure": "/%postname%/" } },
+    { "step": "setSiteLanguage", "language": "pt_BR" },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce-extra-checkout-fields-for-brazil" }, "options": { "activate": true } }
+  ]
+}
