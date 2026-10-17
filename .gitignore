@@ -7,3 +7,7 @@ esboco.rar
 politicas/_print.html
 __pycache__/
 *.pyc
+
+# Real client catalog imports (produtos.json + photos)
+loja/setup/import/
+importacao/

@@ -33,7 +33,7 @@
 			</div>
 		</div>
 		<div class="footer-bottom">
-			<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> · <?php echo esc_html( rosangela_info( 'legal_name' ) ); ?> · CNPJ <?php echo esc_html( rosangela_info( 'cnpj' ) ); ?></span>
+			<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> · <?php echo esc_html( rosangela_info( 'legal_name' ) ); ?> · CNPJ <?php echo esc_html( rosangela_info( 'cnpj' ) ); ?> · <button type="button" class="consent-open"><?php esc_html_e( 'Preferências de cookies', 'rosangela' ); ?></button></span>
 			<div class="pay" aria-label="<?php esc_attr_e( 'Formas de pagamento', 'rosangela' ); ?>">
 				<span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Débito</span><span>Boleto</span><span><?php esc_html_e( 'Site seguro', 'rosangela' ); ?></span>
 			</div>

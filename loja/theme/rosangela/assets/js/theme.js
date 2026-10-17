@@ -154,7 +154,66 @@
 		} );
 	}
 
+	/* Cookie consent: remember the choice, load measurement scripts only after "Aceitar". */
+	function setConsent( value ) {
+		document.cookie = 'rosangela_consent=' + value + ';path=/;max-age=' + 60 * 60 * 24 * 180 + ';SameSite=Lax' + ( location.protocol === 'https:' ? ';Secure' : '' );
+	}
+	function getConsent() {
+		var m = document.cookie.match( /(?:^|; )rosangela_consent=(all|essential)/ );
+		return m ? m[ 1 ] : '';
+	}
+	function loadAnalytics() {
+		var cfg = window.rosangelaAnalytics;
+		if ( ! cfg || window.rosangelaAnalyticsLoaded ) {
+			return;
+		}
+		window.rosangelaAnalyticsLoaded = true;
+		if ( cfg.ga4 ) {
+			var s = document.createElement( 'script' );
+			s.async = true;
+			s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent( cfg.ga4 );
+			document.head.appendChild( s );
+			window.dataLayer = window.dataLayer || [];
+			window.gtag = function () { window.dataLayer.push( arguments ); };
+			window.gtag( 'js', new Date() );
+			window.gtag( 'config', cfg.ga4 );
+		}
+		if ( cfg.pixel ) {
+			/* Meta Pixel base code */
+			! function ( f, b, e, v, n, t, s ) { if ( f.fbq ) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply( n, arguments ) : n.queue.push( arguments ); }; if ( ! f._fbq ) f._fbq = n; n.push = n; n.loaded = ! 0; n.version = '2.0'; n.queue = []; t = b.createElement( e ); t.async = ! 0; t.src = v; s = b.getElementsByTagName( e )[ 0 ]; s.parentNode.insertBefore( t, s ); }( window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js' );
+			window.fbq( 'init', cfg.pixel );
+			window.fbq( 'track', 'PageView' );
+		}
+	}
+	function consent() {
+		var box = document.getElementById( 'consent' );
+		if ( getConsent() === 'all' ) {
+			loadAnalytics();
+		}
+		if ( ! box ) {
+			return;
+		}
+		box.hidden = !! getConsent();
+		box.addEventListener( 'click', function ( e ) {
+			var btn = e.target.closest( '[data-consent]' );
+			if ( ! btn ) {
+				return;
+			}
+			setConsent( btn.getAttribute( 'data-consent' ) );
+			box.hidden = true;
+			if ( btn.getAttribute( 'data-consent' ) === 'all' ) {
+				loadAnalytics();
+			}
+		} );
+		document.querySelectorAll( '.consent-open' ).forEach( function ( b ) {
+			b.addEventListener( 'click', function () {
+				box.hidden = false;
+			} );
+		} );
+	}
+
 	onReady( function () {
+		consent();
 		panel( '.menu-btn', document.getElementById( 'drawer' ), '.drawer-close' );
 		panel( '.filters-open', document.getElementById( 'filters' ), '.filters-close', 'open' );
 		tabs();

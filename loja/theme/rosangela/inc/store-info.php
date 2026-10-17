@@ -22,6 +22,8 @@ function rosangela_info_fields() {
 		'installments_max'  => array( __( 'Parcelas sem juros (máximo)', 'rosangela' ), '10', 'number' ),
 		'installment_min'   => array( __( 'Valor mínimo da parcela (R$)', 'rosangela' ), '50', 'number' ),
 		'pix_discount'      => array( __( 'Desconto no Pix (%) — 0 para não mostrar', 'rosangela' ), '5', 'number' ),
+		'ga4_id'            => array( __( 'Google Analytics 4 (ID G-XXXX) — carrega só após o aceite de cookies', 'rosangela' ), '', 'text' ),
+		'meta_pixel_id'     => array( __( 'Meta Pixel (ID) — carrega só após o aceite de cookies', 'rosangela' ), '', 'text' ),
 	);
 }
 

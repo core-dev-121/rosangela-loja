@@ -268,8 +268,8 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
 /** Attribute filters shown for each top-level category (taxonomy => label). */
 function rosangela_filter_attributes( $top_slug ) {
 	$map = array(
-		'relogios'       => array( 'pa_genero', 'pa_cor', 'pa_cor-do-mostrador', 'pa_tamanho-da-caixa', 'pa_material' ),
-		'oculos-solares' => array( 'pa_genero', 'pa_cor', 'pa_lente', 'pa_formato' ),
+		'relogios'       => array( 'pa_marca', 'pa_genero', 'pa_cor', 'pa_cor-do-mostrador', 'pa_tamanho-da-caixa', 'pa_material' ),
+		'oculos-solares' => array( 'pa_marca', 'pa_genero', 'pa_cor', 'pa_lente', 'pa_formato' ),
 		'joias'          => array( 'pa_material', 'pa_cor', 'pa_aro', 'pa_pedra' ),
 		'semijoias'      => array( 'pa_material', 'pa_cor', 'pa_aro', 'pa_pedra' ),
 	);

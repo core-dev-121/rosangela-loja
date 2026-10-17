@@ -504,3 +504,21 @@ p.stars a:hover ~ a::before, p.stars.selected a.active ~ a::before { content: "Â
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 .price .from { font-weight: 400; font-size: .8em; color: var(--muted); }
+
+/* cookie consent */
+.consent { position: fixed; left: 24px; bottom: 24px; z-index: 90; max-width: 460px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); box-shadow: 0 16px 40px rgba(0,0,0,.18); padding: 20px 22px; font-size: 13.5px; line-height: 1.55; }
+.consent p { margin: 0 0 14px; color: #4A443C; }
+.consent a { color: var(--gold-deep); text-decoration: underline; }
+.consent-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.consent-actions .btn { padding: 11px 18px; letter-spacing: .14em; }
+.consent-open { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.consent-open:hover { color: #EDE6DA; }
+@media (max-width: 980px) {
+  .consent { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 16px; }
+  .consent-actions .btn { flex: 1; }
+}
+
+/* abandoned-cart LGPD note under the checkout e-mail field (plugin sets xx-small inline) */
+#wcf_cf_gdpr_message_block { display: block; margin-top: 6px; }
+#wcf_cf_gdpr_message_block > span { font-size: 12px !important; color: var(--muted); line-height: 1.5; }
+#wcf_ca_gdpr_no_thanks { color: var(--gold-deep); text-decoration: underline; }

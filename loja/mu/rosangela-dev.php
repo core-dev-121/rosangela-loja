@@ -11,3 +11,15 @@ add_action( 'init', function () {
 	require '/setup/setup.php';
 	exit;
 }, 99 );
+
+/* Dev helper: /?rosangela_dev=name runs /setup/dev/name.php (admin only, local only). */
+add_action( 'init', function () {
+	if ( empty( $_GET['rosangela_dev'] ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$file = '/setup/dev/' . sanitize_file_name( wp_unslash( $_GET['rosangela_dev'] ) ) . '.php';
+	if ( file_exists( $file ) ) {
+		require $file;
+		exit;
+	}
+}, 99 );

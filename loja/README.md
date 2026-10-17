@@ -30,6 +30,20 @@ Re-run the setup after changing it: open `http://127.0.0.1:9480/?rosangela_setup
 4. Upload `rosangela-setup.zip` to the server, unzip, and run over SSH: `wp eval-file setup/setup.php`.
 5. Keep WooCommerce "em breve" (coming soon) mode on until launch (WooCommerce > Configurações > Visibilidade do site). The setup turns it off; turn it back on in production.
 
+## Import the store's products
+
+1. The store fills in `catalogo/Planilha-de-Produtos-Rosangela.xlsx` (or sends an ERP export with similar headers) and sends photos named `CODIGO-1.jpg`, `CODIGO-2.jpg`...
+2. Check and convert:
+   `python catalogo/importar.py Planilha.xlsx --fotos PASTA_DAS_FOTOS --saida importacao`
+   Read `importacao/relatorio.txt`: rows with problems are listed by spreadsheet line and are **not** imported. Send that list back to the store.
+3. Import (matches by SKU, so re-running updates prices/stock instead of duplicating):
+   - Production: upload the `importacao/` folder, then `wp eval-file setup/import.php /path/to/importacao`
+   - Local: copy `importacao/` to `loja/setup/import/` and open `/?rosangela_dev=importar`
+4. Rows sharing a "Código do modelo" become one product with variations (options = the columns that differ: cor, mostrador, tamanho, material, lente/pedra). Stock is managed per variation.
+5. Before launch, delete the example products (tag `exemplo`).
+
+`loja/setup/import/` and `importacao/` are gitignored: they hold the client's catalog.
+
 ## Store details the client can edit
 
 Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.

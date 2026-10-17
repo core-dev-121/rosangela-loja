@@ -30,8 +30,35 @@ if ( 'rosangela' !== get_stylesheet() ) {
 	rs_log( 'Tema ativado: rosangela' );
 }
 
+/* ---------- 1b. Plugins (installed from wordpress.org if missing) ---------- */
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+$rs_plugins = array(
+	'woocommerce/woocommerce.php',
+	'woocommerce-extra-checkout-fields-for-brazil/woocommerce-extra-checkout-fields-for-brazil.php',
+	'woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php',
+);
+foreach ( $rs_plugins as $file ) {
+	$slug = dirname( $file );
+	if ( ! file_exists( WP_PLUGIN_DIR . '/' . $file ) ) {
+		$api = plugins_api( 'plugin_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
+		if ( is_wp_error( $api ) ) {
+			rs_log( "  plugin $slug: " . $api->get_error_message() );
+			continue;
+		}
+		$ok = ( new Plugin_Upgrader( new Automatic_Upgrader_Skin() ) )->install( $api->download_link );
+		rs_log( "  plugin $slug: " . ( true === $ok ? 'instalado' : 'falhou' ) );
+	}
+	if ( ! is_plugin_active( $file ) ) {
+		$result = activate_plugin( $file );
+		rs_log( "  plugin $slug: " . ( is_wp_error( $result ) ? $result->get_error_message() : 'ativado' ) );
+	}
+}
+
 /* ---------- 2. Translations (WordPress, WooCommerce, plugins) ---------- */
-if ( ! get_option( 'rosangela_setup_l10n' ) ) {
+$rs_l10n_key = md5( implode( ',', (array) get_option( 'active_plugins' ) ) . get_locale() );
+if ( get_option( 'rosangela_setup_l10n' ) !== $rs_l10n_key ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 	require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 	wp_clean_update_cache();
@@ -45,7 +72,7 @@ if ( ! get_option( 'rosangela_setup_l10n' ) ) {
 	} else {
 		rs_log( 'Traduções: nenhuma atualização disponível' );
 	}
-	update_option( 'rosangela_setup_l10n', 1 );
+	update_option( 'rosangela_setup_l10n', $rs_l10n_key );
 }
 
 /* ---------- 3. WooCommerce settings ---------- */
@@ -537,6 +564,9 @@ foreach ( array( 'bacs', 'cod' ) as $gateway ) {
 	update_option( "woocommerce_{$gateway}_settings", $settings );
 }
 rs_log( 'Pagamento de teste ativado' );
+
+/* ---------- 10b. Abandoned-cart recovery ---------- */
+require ROSANGELA_SETUP_DIR . '/cart-recovery.php';
 
 /* ---------- 11. Finish ---------- */
 wc_delete_product_transients();
