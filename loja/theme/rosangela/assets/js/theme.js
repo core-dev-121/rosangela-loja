@@ -11,34 +11,31 @@
 	}
 
 	/* Off-canvas panels (menu drawer, mobile filters) */
-	function panel( openSel, panelEl, closeSel, openClass ) {
-		if ( ! panelEl ) {
+	function panel( openSel, panelId, closeSel, openClass ) {
+		if ( ! document.getElementById( panelId ) ) {
 			return;
 		}
-		var openers = document.querySelectorAll( openSel );
+		/* Delegated: the shop loader swaps the panel's contents, so buttons inside it are recreated. */
 		function setOpen( open ) {
+			var p = document.getElementById( panelId );
+			if ( ! p ) {
+				return;
+			}
 			if ( openClass ) {
-				panelEl.classList.toggle( openClass, open );
+				p.classList.toggle( openClass, open );
 			} else {
-				panelEl.hidden = ! open;
+				p.hidden = ! open;
 			}
 			document.body.classList.toggle( 'no-scroll', open );
-			openers.forEach( function ( b ) {
+			document.querySelectorAll( openSel ).forEach( function ( b ) {
 				b.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			} );
 		}
-		openers.forEach( function ( b ) {
-			b.addEventListener( 'click', function () {
+		document.addEventListener( 'click', function ( e ) {
+			var p = document.getElementById( panelId );
+			if ( e.target.closest( openSel ) ) {
 				setOpen( true );
-			} );
-		} );
-		panelEl.querySelectorAll( closeSel ).forEach( function ( b ) {
-			b.addEventListener( 'click', function () {
-				setOpen( false );
-			} );
-		} );
-		panelEl.addEventListener( 'click', function ( e ) {
-			if ( e.target === panelEl ) {
+			} else if ( p && ( e.target === p || ( p.contains( e.target ) && e.target.closest( closeSel ) ) ) ) {
 				setOpen( false );
 			}
 		} );
@@ -46,6 +43,105 @@
 			if ( e.key === 'Escape' ) {
 				setOpen( false );
 			}
+		} );
+	}
+
+	/* Shop filters, sorting and pagination without a page reload: fetch the URL, swap the
+	   filters and results, keep the address bar in sync. Falls back to a normal load on error. */
+	function shopLoader() {
+		var layout = document.querySelector( '.shop-layout' );
+		if ( ! layout || ! window.fetch || ! window.DOMParser || ! window.history.pushState ) {
+			return;
+		}
+		var pending = null;
+		history.replaceState( { rosangelaShop: true }, '' );
+
+		function load( url, push ) {
+			if ( pending ) {
+				pending.abort();
+			}
+			var ctrl = new AbortController();
+			pending = ctrl;
+			layout.classList.add( 'is-loading' );
+			layout.setAttribute( 'aria-busy', 'true' );
+			fetch( url, { signal: ctrl.signal, credentials: 'same-origin' } )
+				.then( function ( r ) {
+					if ( ! r.ok ) {
+						throw new Error( r.status );
+					}
+					return r.text();
+				} )
+				.then( function ( html ) {
+					var doc = new DOMParser().parseFromString( html, 'text/html' );
+					var parts = [ '.filters', '.shop-main' ];
+					for ( var i = 0; i < parts.length; i++ ) {
+						var from = doc.querySelector( parts[ i ] );
+						var to = layout.querySelector( parts[ i ] );
+						if ( ! from || ! to ) {
+							throw new Error( 'layout' );
+						}
+						to.innerHTML = from.innerHTML;
+					}
+					document.title = doc.title;
+					if ( push ) {
+						history.pushState( { rosangelaShop: true }, '', url );
+					}
+					quantitySteppers( layout );
+					var main = layout.querySelector( '.shop-main' );
+					var filters = document.getElementById( 'filters' );
+					var drawerOpen = filters && filters.classList.contains( 'open' );
+					if ( main && ! drawerOpen && main.getBoundingClientRect().top < 0 ) {
+						window.scrollTo( { top: window.scrollY + main.getBoundingClientRect().top - 120, behavior: 'smooth' } );
+					}
+				} )
+				.catch( function ( err ) {
+					if ( err && err.name === 'AbortError' ) {
+						return;
+					}
+					window.location.href = url;
+				} )
+				.finally( function () {
+					if ( pending === ctrl ) {
+						pending = null;
+						layout.classList.remove( 'is-loading' );
+						layout.removeAttribute( 'aria-busy' );
+					}
+				} );
+		}
+
+		layout.addEventListener( 'click', function ( e ) {
+			var a = e.target.closest( '.filters a[href], .woocommerce-pagination a[href], .empty-state a[href]' );
+			if ( ! a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) {
+				return;
+			}
+			if ( a.origin !== window.location.origin ) {
+				return;
+			}
+			e.preventDefault();
+			load( a.href, true );
+		} );
+
+		/* Capture phase, so WooCommerce's own "submit on change" handler never reloads the page. */
+		layout.addEventListener( 'change', function ( e ) {
+			var select = e.target.closest( '.woocommerce-ordering select' );
+			if ( ! select ) {
+				return;
+			}
+			e.stopPropagation();
+			var form = select.form;
+			var params = new URLSearchParams( new FormData( form ) );
+			params.delete( 'paged' );
+			var url = ( form.getAttribute( 'action' ) || window.location.pathname ) + '?' + params.toString();
+			load( new URL( url, window.location.href ).href, true );
+		}, true );
+		layout.addEventListener( 'submit', function ( e ) {
+			if ( e.target.closest( '.woocommerce-ordering' ) ) {
+				e.preventDefault();
+			}
+		}, true );
+
+		window.addEventListener( 'popstate', function () {
+			load( window.location.href, false );
 		} );
 	}
 
@@ -214,8 +310,9 @@
 
 	onReady( function () {
 		consent();
-		panel( '.menu-btn', document.getElementById( 'drawer' ), '.drawer-close' );
-		panel( '.filters-open', document.getElementById( 'filters' ), '.filters-close', 'open' );
+		panel( '.menu-btn', 'drawer', '.drawer-close' );
+		panel( '.filters-open', 'filters', '.filters-close', 'open' );
+		shopLoader();
 		tabs();
 		variationButtons();
 		quantitySteppers();

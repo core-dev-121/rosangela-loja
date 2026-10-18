@@ -102,6 +102,11 @@ $max_price  = isset( $_GET['max_price'] ) ? wc_clean( wp_unslash( $_GET['max_pri
 					<?php endforeach; ?>
 				</ul>
 			</div>
+
+			<?php $rs_total = (int) $GLOBALS['wp_query']->found_posts; ?>
+			<button type="button" class="btn dark filters-apply filters-close">
+				<?php echo esc_html( sprintf( _n( 'Ver %s produto', 'Ver %s produtos', $rs_total, 'rosangela' ), number_format_i18n( $rs_total ) ) ); ?>
+			</button>
 		</aside>
 
 		<div class="shop-main">

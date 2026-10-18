@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROSANGELA_VERSION', '1.1.0' );
+define( 'ROSANGELA_VERSION', '1.2.0' );
 define( 'ROSANGELA_DIR', get_template_directory() );
 define( 'ROSANGELA_URI', get_template_directory_uri() );
 
@@ -14,6 +14,7 @@ require ROSANGELA_DIR . '/inc/icons.php';
 require ROSANGELA_DIR . '/inc/template-tags.php';
 require ROSANGELA_DIR . '/inc/woocommerce.php';
 require ROSANGELA_DIR . '/inc/consent.php';
+require ROSANGELA_DIR . '/inc/mail.php';
 
 add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'rosangela', ROSANGELA_DIR . '/languages' );
