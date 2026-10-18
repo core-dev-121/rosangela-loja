@@ -11,3 +11,4 @@ __pycache__/
 # Real client catalog imports (produtos.json + photos)
 loja/setup/import/
 importacao/
+loja/telas-online/

@@ -44,6 +44,15 @@ Re-run the setup after changing it: open `http://127.0.0.1:9480/?rosangela_setup
 
 `loja/setup/import/` and `importacao/` are gitignored: they hold the client's catalog.
 
+### Current Hostinger test site
+
+- URL: https://peachpuff-scorpion-378522.hostingersite.com (temporary domain, `noindex` until launch)
+- SSH: `ssh rosangela` (host 45.152.46.167, port 65002, user u782665705, key `~/.ssh/rosangela_hostinger_ed25519`, added in hPanel → Advanced → SSH Access as `rosangela-deploy`)
+- WordPress root: `~/domains/peachpuff-scorpion-378522.hostingersite.com/public_html`; setup files in `~/rosangela-setup/setup/` (outside the web root)
+- Update the theme: `scp deploy/rosangela-tema.zip rosangela:~/` then unzip into `wp-content/themes/`
+- Re-run setup: `wp --user=1 eval-file ~/rosangela-setup/setup/setup.php`
+- Hostinger runs a LiteSpeed **object cache**: after any change made outside wp-admin run `wp cache flush && wp litespeed-purge all`, otherwise old settings keep being served (the setup script now flushes at the end).
+
 ## Store details the client can edit
 
 Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.

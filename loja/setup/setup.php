@@ -569,7 +569,13 @@ rs_log( 'Pagamento de teste ativado' );
 require ROSANGELA_SETUP_DIR . '/cart-recovery.php';
 
 /* ---------- 11. Finish ---------- */
+/* Re-sync variable products last: a persistent object cache can leave the parent's stock/price summary stale. */
+foreach ( wc_get_products( array( 'type' => 'variable', 'limit' => -1, 'return' => 'ids' ) ) as $rs_vid ) {
+	WC_Product_Variable::sync( $rs_vid );
+}
 wc_delete_product_transients();
 delete_transient( 'wc_attribute_taxonomies' );
 flush_rewrite_rules();
+/* Hosts with a persistent object cache (Hostinger/LiteSpeed) otherwise keep serving old options. */
+wp_cache_flush();
 rs_log( 'Pronto.' );
