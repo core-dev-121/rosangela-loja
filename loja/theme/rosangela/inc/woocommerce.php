@@ -117,6 +117,26 @@ add_filter( 'woocommerce_variable_price_html', function ( $html, $product ) {
 	return '<span class="from">' . esc_html__( 'A partir de', 'rosangela' ) . '</span> ' . wc_price( $min );
 }, 10, 2 );
 
+/* ---------- Photo style ---------- */
+
+/**
+ * Cut-out images (transparent PNGs, like the example products) sit padded on a cream tile;
+ * real photos fill the tile edge to edge. Tag a product "recorte" to force the cut-out style.
+ */
+function rosangela_is_cutout( WC_Product $product ) {
+	return has_term( array( 'exemplo', 'recorte' ), 'product_tag', $product->get_id() );
+}
+
+add_filter( 'body_class', function ( $classes ) {
+	if ( is_product() ) {
+		$product = wc_get_product( get_queried_object_id() );
+		if ( $product && rosangela_is_cutout( $product ) ) {
+			$classes[] = 'product-cutout';
+		}
+	}
+	return $classes;
+} );
+
 /* ---------- Product loop (cards) ---------- */
 
 remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10 );

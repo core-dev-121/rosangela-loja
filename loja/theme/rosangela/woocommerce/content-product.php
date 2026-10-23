@@ -24,7 +24,7 @@ if ( ! $product->is_in_stock() ) {
 	$badges[] = __( 'Novo', 'rosangela' );
 }
 ?>
-<li <?php wc_product_class( 'card', $product ); ?> data-cats="<?php echo esc_attr( implode( ' ', rosangela_product_top_cats( $product ) ) ); ?>">
+<li <?php wc_product_class( rosangela_is_cutout( $product ) ? 'card cutout' : 'card', $product ); ?> data-cats="<?php echo esc_attr( implode( ' ', rosangela_product_top_cats( $product ) ) ); ?>">
 	<a class="card-link" href="<?php echo esc_url( $product->get_permalink() ); ?>">
 		<div class="ph">
 			<?php foreach ( $badges as $badge ) : ?>
