@@ -54,6 +54,16 @@ Re-run the setup after changing it: open `http://127.0.0.1:9480/?rosangela_setup
 - Re-run setup: `wp --user=1 eval-file ~/rosangela-setup/setup/setup.php`
 - Hostinger runs a LiteSpeed **object cache**: after any change made outside wp-admin run `wp cache flush && wp litespeed-purge all`, otherwise old settings keep being served (the setup script now flushes at the end).
 
+### Before importing the real catalog
+
+Remove the example products once: `wp --user=1 eval-file ~/rosangela-setup/setup/remove-examples.php`. It deletes the 12 examples and their images (category tiles keep theirs until replaced) and sets `rosangela_examples_removed`, so later setup runs don't recreate them.
+
+### Also handled by setup / theme
+
+- Order e-mails: logo, black/gold colours and store footer (WooCommerce → Settings → Emails can still adjust them).
+- Images: plugin *Modern Image Formats* creates WebP copies with JPEG fallbacks (`<picture>`); link previews and e-mails use the JPEG.
+- SEO (`inc/seo.php`): meta description, canonical, Open Graph/Twitter tags, JewelryStore JSON-LD on the home page; default share image `assets/img/og-default.jpg`. Disables itself if Yoast/Rank Math/AIOSEO is installed.
+
 ## Store details the client can edit
 
 Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.

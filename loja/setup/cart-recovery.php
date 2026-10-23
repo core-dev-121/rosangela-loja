@@ -41,7 +41,7 @@ foreach ( array(
 
 /** E-mail body: black header with the logo, cream box with the cart, gold button. */
 function rs_cart_email( $title, $intro, $button, $outro ) {
-	$logo = esc_url( get_template_directory_uri() . '/assets/img/logo-dourado.png' );
+	$logo = esc_url( rs_url( get_template_directory_uri() . '/assets/img/logo-dourado.png' ) );
 	return '<div style="margin:0;padding:24px 0;background:#F4F0EA;font-family:Arial,Helvetica,sans-serif;color:#1A1714">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #E3DACB">'
 		. '<tr><td style="background:#0B0A09;padding:26px;text-align:center"><img src="' . $logo . '" alt="Rosangela Óptica e Relojoaria" width="240" style="display:inline-block;width:240px;max-width:80%;height:auto"></td></tr>'

@@ -38,6 +38,7 @@ $rs_plugins = array(
 	'woocommerce/woocommerce.php',
 	'woocommerce-extra-checkout-fields-for-brazil/woocommerce-extra-checkout-fields-for-brazil.php',
 	'woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php',
+	'webp-uploads/load.php',
 );
 foreach ( $rs_plugins as $file ) {
 	$slug = dirname( $file );
@@ -129,6 +130,11 @@ foreach ( $options as $key => $value ) {
 rs_log( 'Configurações da loja aplicadas' );
 
 /* ---------- helpers ---------- */
+/** Absolute URL with the site's own scheme (WP-CLI has no HTTPS request, so core would return http://). */
+function rs_url( $url ) {
+	return set_url_scheme( $url, wp_parse_url( home_url(), PHP_URL_SCHEME ) );
+}
+
 function rs_image( $name ) {
 	$found = get_posts( array( 'post_type' => 'attachment', 'meta_key' => '_rosangela_src', 'meta_value' => $name, 'numberposts' => 1, 'fields' => 'ids' ) );
 	if ( $found ) {
@@ -276,6 +282,9 @@ delete_transient( 'wc_attribute_taxonomies' );
 rs_log( 'Atributos: ' . count( $attributes ) );
 
 /* ---------- 7. Example products ---------- */
+if ( get_option( 'rosangela_examples_removed' ) ) {
+	rs_log( 'Produtos de exemplo: removidos pela loja, etapa ignorada' );
+} else {
 rs_term( 'product_tag', 'Novidade', 'novidade' );
 rs_term( 'product_tag', 'Exemplo', 'exemplo', 0, array( 'description' => 'Produtos de exemplo do ambiente de teste. Apague todos antes de publicar a loja.' ) );
 
@@ -488,6 +497,7 @@ foreach ( $products as $p ) {
 }
 update_option( 'rosangela_catalog_version', time(), false );
 rs_log( 'Produtos de exemplo: ' . count( $products ) );
+} // examples
 
 /* ---------- 8. Menus ---------- */
 function rs_menu( $name, $items ) {
@@ -566,6 +576,33 @@ foreach ( array( 'bacs', 'cod' ) as $gateway ) {
 	update_option( "woocommerce_{$gateway}_settings", $settings );
 }
 rs_log( 'Pagamento de teste ativado' );
+
+/* ---------- 9b. Images: WebP copies with JPEG fallback (Modern Image Formats) ---------- */
+update_option( 'perflab_modern_image_format', 'webp' );
+update_option( 'perflab_generate_webp_and_jpeg', true );
+update_option( 'webp_uploads_use_picture_element', true );
+update_option( 'perflab_generate_all_fallback_sizes', true ); // JPEG at every size: e-mails and link previews need it
+rs_log( 'Imagens: WebP + JPEG' );
+
+/* ---------- 10a. Order e-mails: store branding ---------- */
+foreach ( array(
+	'woocommerce_email_header_image'         => rs_url( get_template_directory_uri() . '/assets/img/logo-preto.png' ),
+	'woocommerce_email_header_image_width'   => 220,
+	'woocommerce_email_header_alignment'     => 'center',
+	'woocommerce_email_auto_sync_with_theme' => 'no',
+	'woocommerce_email_base_color'           => '#0B0A09',
+	'woocommerce_email_background_color'     => '#F4F0EA',
+	'woocommerce_email_body_background_color'=> '#FFFFFF',
+	'woocommerce_email_text_color'           => '#1A1714',
+	'woocommerce_email_footer_text_color'    => '#6E655A',
+	'woocommerce_email_font_family'          => 'Helvetica',
+	'woocommerce_email_footer_text'          => "Rosangela Óptica e Relojoaria · Desde 2001, eternizando momentos
+Av. Cuiabá, 370 · Centro · Primavera do Leste/MT · WhatsApp (66) 9 9697-2638
+{site_url}",
+) as $rs_key => $rs_value ) {
+	update_option( $rs_key, $rs_value );
+}
+rs_log( 'E-mails da loja: logo, cores e rodapé aplicados' );
 
 /* ---------- 10b. Abandoned-cart recovery ---------- */
 require ROSANGELA_SETUP_DIR . '/cart-recovery.php';
