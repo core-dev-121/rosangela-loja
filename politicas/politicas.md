@@ -4,7 +4,7 @@ Rascunho para aprovação da loja: os três textos estão prontos para publicar 
 
 | Item a confirmar | Onde aparece | Valor no rascunho |
 | --- | --- | --- |
-| E-mail de atendimento | Trocas, Privacidade | [e-mail da loja] |
+| E-mail de atendimento | Trocas, Privacidade | atendimento@rosangelaotica.com.br |
 | Garantia de fábrica pela loja | Trocas | a loja recebe o produto e encaminha ao fabricante |
 | Formas de envio | Entrega | Correios (PAC e SEDEX) e retirada na loja |
 | Prazo de postagem | Entrega | até 2 dias úteis |
@@ -57,7 +57,7 @@ A garantia não cobre:
 
 ### 4. Como pedir a troca ou devolução
 
-1. Envie uma mensagem pelo WhatsApp (66) 9 9697-2638 ou pelo e-mail [e-mail da loja], com o número do pedido e o motivo.
+1. Envie uma mensagem pelo WhatsApp (66) 9 9697-2638 ou pelo e-mail atendimento@rosangelaotica.com.br, com o número do pedido e o motivo.
 2. Nossa equipe responde em até 2 dias úteis com as instruções e o código de postagem.
 3. Envie o produto bem embalado ou entregue na loja: Av. Cuiabá, 370, Primavera do Leste/MT.
 4. Conferimos o produto em até 5 dias úteis após o recebimento e confirmamos a troca ou o reembolso.
@@ -189,7 +189,7 @@ Pela LGPD (art. 18), você pode, a qualquer momento:
 - saber com quem seus dados foram compartilhados;
 - retirar o consentimento dado para marketing ou cookies.
 
-Para exercer seus direitos, envie um pedido para [e-mail da loja] ou pelo WhatsApp (66) 9 9697-2638. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+Para exercer seus direitos, envie um pedido para atendimento@rosangelaotica.com.br ou pelo WhatsApp (66) 9 9697-2638. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 
 ### 9. Menores de idade
 

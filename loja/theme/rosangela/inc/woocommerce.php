@@ -272,6 +272,7 @@ add_filter( 'woocommerce_single_product_image_gallery_classes', function ( $clas
 } );
 add_filter( 'woocommerce_single_product_carousel_options', function ( $options ) {
 	$options['directionNav'] = false;
+	$options['smoothHeight'] = false; // animating height from 0 shifts the page while the slider starts
 	return $options;
 } );
 

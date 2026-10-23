@@ -64,6 +64,22 @@ Remove the example products once: `wp --user=1 eval-file ~/rosangela-setup/setup
 - Images: plugin *Modern Image Formats* creates WebP copies with JPEG fallbacks (`<picture>`); link previews and e-mails use the JPEG.
 - SEO (`inc/seo.php`): meta description, canonical, Open Graph/Twitter tags, JewelryStore JSON-LD on the home page; default share image `assets/img/og-default.jpg`. Disables itself if Yoast/Rank Math/AIOSEO is installed.
 
+### Connect the store e-mails to the mailbox
+
+After `atendimento@rosangelaotica.com.br` exists in hPanel and its DNS records are in Registro.br:
+`bash loja/tools/conectar-email.sh [test-recipient]` — asks for the mailbox password locally (hidden), sends it over SSH stdin, writes `ROSANGELA_SMTP_*` to wp-config, sets the mailbox as sender for WooCommerce and cart-recovery e-mails, and sends a test e-mail.
+
+### Security (server)
+
+- `server/mu-plugins/rosangela-hardening.php` → `wp-content/mu-plugins/`: XML-RPC off, no username leaks (REST users, `?author=`, user sitemap, oEmbed), generic login errors, no WP version.
+- `server/htaccess-security.txt` prepended to `.htaccess`: security headers (HSTS, nosniff, frame, referrer, permissions), blocks xmlrpc/readme/license/backup files, no directory listing.
+- `DISALLOW_FILE_EDIT` in wp-config (no theme/plugin code editor in wp-admin).
+- Backups of `.htaccess`/`wp-config.php` live in the home folder, never in `public_html`.
+
+### Lighthouse (2026-10-23, live, before real products)
+
+Mobile: home perf 80, product 88, shop 96; accessibility and best practices 100 everywhere; SEO 69 only because of the pre-launch `noindex`. CLS on product page 0.001 (gallery viewport clipped to a square while FlexSlider starts).
+
 ## Store details the client can edit
 
 Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.

@@ -27,7 +27,7 @@ add_action( 'wp_head', function () {
 add_action( 'wp_footer', function () {
 	$privacy = get_privacy_policy_url();
 	?>
-	<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="<?php esc_attr_e( 'Aviso de cookies', 'rosangela' ); ?>" <?php echo rosangela_consent() ? 'hidden' : ''; ?>>
+	<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="<?php esc_attr_e( 'Aviso de cookies', 'rosangela' ); ?>" hidden>
 		<p>
 			<?php esc_html_e( 'Usamos cookies essenciais para o carrinho e o login funcionarem. Com a sua autorização, também usamos cookies de medição para entender como o site é usado e melhorar a sua experiência.', 'rosangela' ); ?>
 			<?php if ( $privacy ) : ?>

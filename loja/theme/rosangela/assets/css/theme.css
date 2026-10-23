@@ -109,6 +109,7 @@ label { font-size: 13px; font-weight: 500; }
 .hero .eyebrow { color: var(--gold); }
 .hero-art { position: relative; height: 470px; }
 .hero-art::before { content: ""; position: absolute; inset: 8% 6%; border-radius: 50%; background: radial-gradient(circle, rgba(228,165,65,.20), rgba(228,165,65,0) 68%); }
+.hero-art picture { display: contents; }
 .hero-art img { position: relative; height: 100%; width: auto; margin: 0 auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
 
 /* trust strip */
@@ -311,7 +312,7 @@ form.cart:not(.variations_form), .woocommerce-variation-add-to-cart { display: g
 .quantity input.qty { border: 0; text-align: center; width: 100%; min-width: 40px; padding: 0; -moz-appearance: textfield; min-height: 52px; }
 .quantity input.qty::-webkit-inner-spin-button { -webkit-appearance: none; }
 .qty-btn { background: none; border: 0; width: 40px; font-size: 18px; cursor: pointer; color: var(--ink); flex: none; }
-.btn.wa-btn { width: 100%; background: #fff; color: #128C47; border-color: #1FAF5A; }
+.btn.wa-btn { width: 100%; background: #fff; color: #0B6B35; border-color: #1FAF5A; }
 .btn.wa-btn:hover { background: #F1FBF5; }
 .btn.wa-btn .icon { width: 18px; height: 18px; color: #1FAF5A; }
 
@@ -544,3 +545,18 @@ p.stars a:hover ~ a::before, p.stars.selected a.active ~ a::before { content: "Â
 form.cart .quantity:has(input[type="hidden"]) { display: none; }
 form.cart:not(.variations_form):has(.quantity input[type="hidden"]),
 .woocommerce-variation-add-to-cart:has(.quantity input[type="hidden"]) { grid-template-columns: 1fr; }
+
+/* reserve space for JS-enhanced variation buttons and the selected variation's price (avoids layout shift) */
+html.js .variations select { position: absolute !important; opacity: 0; pointer-events: none; width: 1px !important; height: 1px; min-height: 0 !important; }
+html.js .variations td.value { min-height: 44px; }
+.single_variation_wrap .woocommerce-variation { min-height: 58px; }
+
+/* reserve the thumbnail row FlexSlider adds after load (5 columns, 12px gaps, 14px top margin) */
+.woocommerce-product-gallery:has(.woocommerce-product-gallery__image:nth-child(2)):not(:has(.flex-control-thumbs))::after { content: ""; display: block; margin-top: 14px; padding-top: calc((100% - 48px) / 5); }
+/* before FlexSlider initialises (it wraps the images in .flex-viewport), show only the first photo */
+.woocommerce-product-gallery:not(:has(.flex-viewport)) .woocommerce-product-gallery__image:nth-child(n+2) { display: none; }
+/* thumbnails keep their square size before the images download */
+.flex-control-thumbs img { width: 100%; display: block; }
+/* FlexSlider widens its track before sizing the slides; for a moment each photo is 10x tall.
+   A fixed square, clipped window keeps that from pushing the page (layout shift). */
+.woocommerce-product-gallery .flex-viewport { aspect-ratio: 1 / 1; overflow: hidden; }

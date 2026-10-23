@@ -36,7 +36,10 @@ $top_cats = is_wp_error( $top_cats ) ? array() : $top_cats;
 				<?php endif; ?>
 			</div>
 		</div>
-		<div class="hero-art"><img src="<?php echo esc_url( ROSANGELA_URI . '/assets/img/hero-relogio.png' ); ?>" alt="" width="1000" height="1000" fetchpriority="high"></div>
+		<div class="hero-art"><picture>
+			<source type="image/webp" srcset="<?php echo esc_url( ROSANGELA_URI . '/assets/img/hero-relogio-520.webp' ); ?> 520w, <?php echo esc_url( ROSANGELA_URI . '/assets/img/hero-relogio-1000.webp' ); ?> 1000w" sizes="(max-width: 980px) 340px, 470px">
+			<img src="<?php echo esc_url( ROSANGELA_URI . '/assets/img/hero-relogio.png' ); ?>" alt="" width="1000" height="1000" fetchpriority="high" decoding="async">
+		</picture></div>
 	</div>
 </section>
 
@@ -73,10 +76,10 @@ if ( $featured ) :
 	<div class="wrap">
 		<div class="section-head">
 			<div><span class="eyebrow"><?php esc_html_e( 'Selecionados para você', 'rosangela' ); ?></span><h2><?php esc_html_e( 'Destaques da loja', 'rosangela' ); ?></h2></div>
-			<div class="tabs" role="tablist" data-filter-target="#destaques">
-				<button type="button" class="on" data-filter="*"><?php esc_html_e( 'Todos', 'rosangela' ); ?></button>
+			<div class="tabs" role="group" aria-label="<?php esc_attr_e( 'Filtrar destaques por categoria', 'rosangela' ); ?>" data-filter-target="#destaques">
+				<button type="button" class="on" aria-pressed="true" data-filter="*"><?php esc_html_e( 'Todos', 'rosangela' ); ?></button>
 				<?php foreach ( $top_cats as $cat ) : ?>
-					<button type="button" data-filter="<?php echo esc_attr( $cat->slug ); ?>"><?php echo esc_html( $cat->name ); ?></button>
+					<button type="button" aria-pressed="false" data-filter="<?php echo esc_attr( $cat->slug ); ?>"><?php echo esc_html( $cat->name ); ?></button>
 				<?php endforeach; ?>
 			</div>
 		</div>

@@ -57,6 +57,14 @@ foreach ( $rs_plugins as $file ) {
 	}
 }
 
+/* Hostinger Reach (e-mail marketing, unused) loads a third-party script that sets a cookie before consent (LGPD). */
+foreach ( array( 'hostinger-reach/hostinger-reach.php' ) as $file ) {
+	if ( is_plugin_active( $file ) ) {
+		deactivate_plugins( $file );
+		rs_log( '  plugin ' . dirname( $file ) . ': desativado' );
+	}
+}
+
 /* ---------- 2. Translations (WordPress, WooCommerce, plugins) ---------- */
 $rs_l10n_key = md5( implode( ',', (array) get_option( 'active_plugins' ) ) . get_locale() );
 if ( get_option( 'rosangela_setup_l10n' ) !== $rs_l10n_key ) {

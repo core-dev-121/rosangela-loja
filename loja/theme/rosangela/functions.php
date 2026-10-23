@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROSANGELA_VERSION', '1.4.0' );
+define( 'ROSANGELA_VERSION', '1.5.6' );
 define( 'ROSANGELA_DIR', get_template_directory() );
 define( 'ROSANGELA_URI', get_template_directory_uri() );
 
@@ -48,6 +48,8 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 add_action( 'wp_head', function () {
+	echo "<script>document.documentElement.classList.add('js');</script>
+";
 	echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
 	echo '<meta name="theme-color" content="#0B0A09">' . "\n";
 }, 1 );

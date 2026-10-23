@@ -160,6 +160,7 @@
 				var f = btn.getAttribute( 'data-filter' );
 				bar.querySelectorAll( 'button' ).forEach( function ( b ) {
 					b.classList.toggle( 'on', b === btn );
+					b.setAttribute( 'aria-pressed', b === btn ? 'true' : 'false' );
 				} );
 				list.querySelectorAll( 'li.product' ).forEach( function ( li ) {
 					var cats = ( li.getAttribute( 'data-cats' ) || '' ).split( ' ' );
@@ -289,7 +290,17 @@
 		if ( ! box ) {
 			return;
 		}
-		box.hidden = !! getConsent();
+		/* Shown only after load: no layout shift while web fonts arrive, no flash for returning visitors. */
+		if ( ! getConsent() ) {
+			var show = function () {
+				box.hidden = false;
+			};
+			if ( document.readyState === 'complete' ) {
+				show();
+			} else {
+				window.addEventListener( 'load', show );
+			}
+		}
 		box.addEventListener( 'click', function ( e ) {
 			var btn = e.target.closest( '[data-consent]' );
 			if ( ! btn ) {
