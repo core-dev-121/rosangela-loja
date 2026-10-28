@@ -45,7 +45,7 @@ function ri_attr_slug( $key, $category ) {
 }
 
 function ri_local_label( $key ) {
-	return array( 'size' => 'Tamanho', 'lens_stone' => 'Lente' )[ $key ] ?? ucfirst( $key );
+	return array( 'size' => 'Tamanho', 'lens_stone' => 'Lente', 'lens_type' => 'Tipo de lente' )[ $key ] ?? ucfirst( $key );
 }
 
 function ri_attr_taxonomy( $slug ) {

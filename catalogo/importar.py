@@ -82,7 +82,11 @@ def cell(value):
 
 
 def parse_money(value):
-    """'1.890,00', 'R$ 1890', 1890.0 -> 1890.0; '' -> None."""
+    """'1.890,00', '1,890,00', 'R$ 1890', '1890.5', 1890.0 -> number; '' -> None.
+
+    The last separator is the decimal one when 1-2 digits follow it; every other separator
+    is a thousands mark (so the common typo '3,435,81' reads as 3435.81).
+    """
     if value in (None, ""):
         return None
     if isinstance(value, (int, float)):
@@ -90,11 +94,22 @@ def parse_money(value):
     text = re.sub(r"[^\d,.\-]", "", str(value))
     if not text:
         return None
-    if "," in text:
-        text = text.replace(".", "").replace(",", ".")
-    elif text.count(".") > 1 or re.search(r"\.\d{3}$", text):
-        text = text.replace(".", "")
+    m = re.search(r"[.,](\d{1,2})$", text)
+    if m:
+        text = re.sub(r"[.,]", "", text[:m.start()]) + "." + m.group(1)
+    else:
+        text = re.sub(r"[.,]", "", text)
     return float(text)
+
+
+def tidy(key, value, category):
+    """Normalize attribute values so the shop filters don't split '57 MM', '57mm' and '57'."""
+    value = re.sub(r"\s+", " ", value).strip(" .")
+    if key == "size" and category in ("relogios", "oculos-solares"):
+        m = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(?:mm)?", value, re.I)
+        if m:
+            return m.group(1) + " mm"
+    return value[:1].upper() + value[1:]
 
 
 def parse_int(value):
@@ -207,6 +222,17 @@ def main():
             problems.append((line, sku or "?", errs))
             continue
         seen_sku[sku] = line
+        attrs = {k: tidy(k, cell(r.get(k)), cat[0]) for k in ("gender", "color", "dial", "size", "material", "lens_stone") if cell(r.get(k))}
+        if cat[0] == "oculos-solares" and "dial" in attrs:
+            # Sunglasses have no dial: that column was used for the lens color, and
+            # "Lente / Pedra" for the lens type (degradê, sólido...), shown as its own line.
+            lens_type = attrs.pop("lens_stone", None)
+            attrs["lens_stone"] = attrs.pop("dial")
+            if lens_type:
+                attrs["lens_type"] = lens_type
+        warranty = cell(r.get("warranty"))
+        if warranty.isdigit():
+            warranty += " meses"
         rows.append({
             "line": line,
             "sku": sku,
@@ -217,9 +243,9 @@ def main():
             "price": round(price, 2),
             "sale_price": round(sale, 2) if sale else None,
             "stock": stock,
-            "attrs": {k: cell(r.get(k)) for k in ("gender", "color", "dial", "size", "material", "lens_stone") if cell(r.get(k))},
-            "model": cell(r.get("model")).upper(),
-            "warranty": cell(r.get("warranty")),
+            "attrs": attrs,
+            "model": re.sub(r"\s+", " ", cell(r.get("model"))).upper(),
+            "warranty": warranty,
             "weight_g": parse_int(r.get("weight")),
             "description": cell(r.get("description")),
             "specs": [s.strip() for s in re.split(r"[;\n]", cell(r.get("specs"))) if s.strip()],
@@ -247,15 +273,22 @@ def main():
 
     for code, items in groups.items():
         first = items[0]
-        if len(items) == 1 and not first["model"]:
-            images = take(first["sku"])
+        if len(items) == 1:
+            # a model code on a single row is just the manufacturer's reference: simple product
+            images = take(first["sku"]) or (take(first["model"]) if first["model"] else [])
             products.append({**first, "type": "simple", "images": images})
             if not images:
                 no_photo.append(first["sku"])
             continue
-        # attributes that change between the rows become the variation options
+        # attributes that change between the rows become the variation options; one left
+        # blank on some rows but identical on the others is treated as the same for all
         keys = sorted({k for it in items for k in it["attrs"]})
-        varying = [k for k in keys if len({it["attrs"].get(k, "") for it in items}) > 1]
+        varying = [k for k in keys if len({it["attrs"][k] for it in items if k in it["attrs"]}) > 1]
+        for k in keys:
+            if k not in varying:
+                value = next(it["attrs"][k] for it in items if k in it["attrs"])
+                for it in items:
+                    it["attrs"].setdefault(k, value)
         if not varying:
             problems.append((first["line"], code, [f"as linhas do modelo {code} não diferem em cor, tamanho, material ou lente/pedra"]))
             continue

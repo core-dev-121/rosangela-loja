@@ -12,3 +12,6 @@ __pycache__/
 loja/setup/import/
 importacao/
 loja/telas-online/
+
+# Spreadsheets and photos received from the client
+catalogo/recebido/
