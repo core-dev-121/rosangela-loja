@@ -120,7 +120,7 @@ function ri_product_attributes( $p, $variation_keys = array(), $variation_values
 		$all[ $key ] = array( array_values( array_unique( array_filter( $variation_values[ $key ] ) ) ), true );
 	}
 	foreach ( $p['attrs'] as $key => $value ) {
-		$all[ $key ] = array( array( $value ), false );
+		$all[ $key ] = array( (array) $value, false );
 	}
 	if ( ! empty( $p['brand'] ) ) {
 		$all['brand'] = array( array( $p['brand'] ), false );

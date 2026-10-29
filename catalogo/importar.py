@@ -284,8 +284,15 @@ def main():
         # blank on some rows but identical on the others is treated as the same for all
         keys = sorted({k for it in items for k in it["attrs"]})
         varying = [k for k in keys if len({it["attrs"][k] for it in items if k in it["attrs"]}) > 1]
+        # options that change together on every row (frame color + lens color of the same model)
+        # would let the customer pick combinations that don't exist: offer one choice, list the rest
+        together = {}
+        if len(varying) > 1 and all(len({it["attrs"].get(k, "") for it in items}) == len(items) for k in varying):
+            keep = next(k for k in ("color", "dial", "size", "material", "lens_stone") if k in varying)
+            together = {k: list(dict.fromkeys(it["attrs"][k] for it in items if k in it["attrs"])) for k in varying if k != keep}
+            varying = [keep]
         for k in keys:
-            if k not in varying:
+            if k not in varying and k not in together:
                 value = next(it["attrs"][k] for it in items if k in it["attrs"])
                 for it in items:
                     it["attrs"].setdefault(k, value)
@@ -306,7 +313,7 @@ def main():
             parent_images += [n for n in v_images if n not in parent_images]
         if not parent_images:
             no_photo.append(code)
-        fixed = {k: first["attrs"][k] for k in keys if k not in varying and k in first["attrs"]}
+        fixed = {k: first["attrs"][k] for k in keys if k not in varying and k not in together and k in first["attrs"]} | together
         products.append({
             "type": "variable",
             "sku": code,
