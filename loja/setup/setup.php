@@ -39,6 +39,7 @@ $rs_plugins = array(
 	'woocommerce-extra-checkout-fields-for-brazil/woocommerce-extra-checkout-fields-for-brazil.php',
 	'woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php',
 	'webp-uploads/load.php',
+	'woocommerce-mercadopago/woocommerce-mercadopago.php',
 );
 foreach ( $rs_plugins as $file ) {
 	$slug = dirname( $file );
