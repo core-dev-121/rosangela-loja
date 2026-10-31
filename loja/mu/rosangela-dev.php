@@ -23,3 +23,6 @@ add_action( 'init', function () {
 		exit;
 	}
 }, 99 );
+
+/* Local SQLite can't run WooCommerce's MySQL-only stock reservation query, which fails every checkout of a stock-managed product. */
+add_filter( 'pre_option_woocommerce_hold_stock_minutes', fn() => 0 );
