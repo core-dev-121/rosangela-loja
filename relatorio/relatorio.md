@@ -1,10 +1,10 @@
 # Relatório do projeto — Loja virtual Rosangela Óptica e Relojoaria
 
-Atualizado em 24/10/2026 · Preparado por Santiago Grego
+Atualizado em 03/11/2026 · Preparado por Santiago Grego
 
 [[PROGRESSO]]
 
-A loja já está no ar no endereço definitivo, **https://rosangelaotica.com.br**, com cadeado de segurança. Ela ainda está em ambiente de teste: os produtos e o pagamento são de exemplo, e o site fica escondido do Google até a publicação. O projeto está dentro do prazo. O que falta agora depende principalmente das informações e materiais de vocês, listados no fim deste relatório.
+A loja está no ar no endereço definitivo, **https://rosangelaotica.com.br**, com cadeado de segurança. Os óculos reais já estão cadastrados, o e-mail da loja está funcionando e **o Mercado Pago foi testado com pagamentos reais: Pix e cartão aprovaram**. O site continua escondido do Google até a publicação. O projeto está dentro do prazo. O que falta agora depende principalmente das regras de venda e dos materiais de vocês, listados no fim deste relatório.
 
 [[TELAS]]
 
@@ -13,8 +13,8 @@ A loja já está no ar no endereço definitivo, **https://rosangelaotica.com.br*
 | Etapa | Prazo | Situação |
 | --- | --- | --- |
 | Esboço da home e da página de produto | 20/10 | ✅ Entregue em 17/10 e aprovado |
-| Loja completa em ambiente de teste | 02/11 | ✅ Pronta. Falta só cadastrar os produtos reais |
-| Pagamentos, pedidos de teste e ajustes finais | 11/11 | ⏳ Depende das credenciais do Mercado Pago |
+| Loja completa em ambiente de teste | 02/11 | ✅ Pronta, com os óculos reais cadastrados |
+| Pagamentos, pedidos de teste e ajustes finais | 11/11 | ✅ Pix e cartão testados em 03/11. Falta devolver os valores de teste e fechar o frete e o parcelamento |
 | Publicação da loja | Após os testes | ⏳ |
 
 ## O que já está pronto
@@ -37,6 +37,7 @@ A loja já está no ar no endereço definitivo, **https://rosangelaotica.com.br*
 ### Domínio, hospedagem e segurança
 
 - Domínio rosangelaotica.com.br ligado à loja, com cadeado de segurança (https).
+- E-mail atendimento@rosangelaotica.com.br criado e ligado à loja: os e-mails de pedido saem dele e chegam na caixa de entrada do cliente.
 - Hospedagem Hostinger com backup diário.
 - Proteções contra ataques comuns: login protegido, nomes de usuário escondidos e bloqueio de arquivos sensíveis.
 
@@ -48,7 +49,8 @@ A loja já está no ar no endereço definitivo, **https://rosangelaotica.com.br*
 ### Recursos de venda
 
 - E-mails automáticos para quem deixa produtos na sacola sem finalizar: 1 hora, 1 dia e 3 dias depois.
-- E-mails de pedido (confirmação, pagamento, envio) com a logo e as cores da loja.
+- E-mails de pedido (confirmação, pagamento, envio) com a logo e as cores da loja. No teste de 03/11 o cliente recebia vários avisos repetidos do Mercado Pago; isso já foi corrigido.
+- Mercado Pago ligado em produção, com Pix, cartão de crédito e boleto. Em 03/11 foram feitos um pedido de R$ 0,95 no Pix e um de R$ 1,00 no cartão: os dois foram aprovados, o pedido mudou para "Processando" e o estoque baixou sozinho.
 - Quando alguém compartilha um produto no WhatsApp ou no Instagram, aparece a foto, o nome e o preço.
 - Site preparado para o Google: descrições das páginas, endereço e horário da loja física.
 
@@ -60,28 +62,26 @@ A loja já está no ar no endereço definitivo, **https://rosangelaotica.com.br*
 ### Para cadastrar os produtos
 
 - Planilha modelo e guia de fotos, já enviados.
-- Importação automática: com a planilha e as fotos nomeadas pelo código, os produtos entram no site de uma vez, sem digitar um por um. Já testei com as fotos dos óculos (código 82184).
+- Importação automática: com a planilha e as fotos nomeadas pelo código, os produtos entram no site de uma vez, sem digitar um por um. Já usada com a planilha de vocês: **9 óculos Tom Ford com 31 fotos** estão no site, com variações de cor onde existem.
 
 ## O que falta do meu lado
 
-1. Cadastrar os produtos reais e tirar os produtos de exemplo.
-2. Ligar o e-mail atendimento@rosangelaotica.com.br à loja, para os e-mails de pedido chegarem na caixa de entrada dos clientes.
-3. Configurar o Mercado Pago (Pix, cartão de crédito, débito e boleto) e fazer pedidos de teste com cada forma de pagamento.
-4. Configurar o frete real e as regras de parcelamento e desconto no Pix.
-5. Testes finais, publicação da loja e liberação para o Google.
-6. Entregar os acessos e um manual simples da loja: como cadastrar produtos, alterar preço e estoque, e acompanhar pedidos.
+1. Cadastrar o restante do catálogo (relógios, joias e semijoias) quando as planilhas e fotos chegarem.
+2. Fechar os testes de pagamento: desligar os métodos de teste e apagar o produto de teste, depois que vocês devolverem os R$ 1,95 no painel do Mercado Pago.
+3. Configurar o frete real e as regras de parcelamento e desconto no Pix.
+4. Testes finais, publicação da loja e liberação para o Google.
+5. Entregar os acessos e um manual simples da loja: como cadastrar produtos, alterar preço e estoque, e acompanhar pedidos.
 
 ## O que preciso de vocês
 
 Em ordem de prioridade:
 
-1. **E-mail da loja:** adicionar no Registro.br o registro TXT com o código 1c820e9099fda47dd8e48036e8bf4684 (modo avançado → "+ Nova entrada"). Depois disso, mando os últimos registros do e-mail.
-2. **Produtos:** a planilha e as fotos dos 15 a 20 óculos, com as fotos nomeadas pelo código (ex.: 82184-1.jpg). Depois, o restante do catálogo aos poucos.
-3. **Regras de venda:** parcelamento sem juros (em até quantas vezes e a partir de qual valor), desconto no Pix (se vai ter e de quanto), forma de entrega (Correios, transportadora ou só retirada na loja) e valor para frete grátis, se tiver.
-4. **Mercado Pago:** confirmar que a conta está no CNPJ da Ótica (58.328.784/0001-61) e que a chave Pix está cadastrada. As credenciais eu peço com um passo a passo; o ideal é recebê-las até 05/11 para cumprir o prazo de 11/11.
-5. **Garantia:** quando o cliente precisa da garantia de fábrica, vocês recebem o produto na loja e enviam ao fabricante, ou o cliente leva direto na assistência da marca?
-6. **Fotos para o site:** uma foto de destaque para o banner da página inicial (relógio, joia ou vitrine) e fotos da fachada e do interior da loja para a página "A Loja".
-7. **Logo:** o detalhe em cima do "RR" é um ponto mesmo, ou uma pedra/brilho?
+1. **Devolver os valores dos testes** no painel do Mercado Pago (Seu negócio > Detalhe de vendas): o Pix de R$ 0,95 e o cartão de R$ 1,00, com devolução total. Depois eu desligo e apago o produto de teste.
+2. **Regras de venda:** parcelamento sem juros (em até quantas vezes e a partir de qual valor), desconto no Pix (se vai ter e de quanto; hoje o site mostra 5% e 10x como exemplo), forma de entrega (Correios, transportadora ou só retirada na loja) e valor para frete grátis, se tiver.
+3. **Produtos:** a planilha e as fotos dos relógios, joias e semijoias, com as fotos nomeadas pelo código (ex.: 82184-1.jpg), aos poucos.
+4. **Garantia:** quando o cliente precisa da garantia de fábrica, vocês recebem o produto na loja e enviam ao fabricante, ou o cliente leva direto na assistência da marca?
+5. **Fotos para o site:** uma foto de destaque para o banner da página inicial (relógio, joia ou vitrine) e fotos da fachada e do interior da loja para a página "A Loja", além do vídeo 360 que combinamos (pode vir na semana que vem; a publicação não precisa esperar por elas).
+6. **Logo:** o detalhe em cima do "RR" é um ponto mesmo, ou uma pedra/brilho?
 
 ## Integração com o sistema da loja
 

@@ -13,7 +13,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "politicas"))
 from build import CHROME, to_html  # noqa: E402
 
-PERCENT = 70
+PERCENT = 80
 
 
 def file_url(path):
