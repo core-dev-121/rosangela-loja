@@ -1,7 +1,7 @@
 <?php
 // Server side: list the latest orders with status, payment method and Mercado Pago info (never prints credentials).
 defined( 'ABSPATH' ) || exit;
-$orders = wc_get_orders( array( 'limit' => 5, 'orderby' => 'date', 'order' => 'DESC' ) );
+$orders = wc_get_orders( array( 'type' => 'shop_order', 'limit' => 5, 'orderby' => 'date', 'order' => 'DESC' ) );
 if ( ! $orders ) {
 	echo "Nenhum pedido.\n";
 	return;
