@@ -32,11 +32,12 @@ add_action( 'phpmailer_init', function ( $mailer ) {
 	$mailer->Password   = ROSANGELA_SMTP_PASS;
 	$mailer->SMTPSecure = 465 === $port ? 'ssl' : 'tls';
 
-	/* Send as the authenticated mailbox so SPF/DKIM align; keep the original sender as Reply-To. */
+	/* Send as the authenticated mailbox so SPF/DKIM align; keep the original sender as Reply-To,
+	 * except WordPress's default wordpress@ address, which is not a real mailbox. */
 	$original_from = $mailer->From;
 	$mailer->setFrom( ROSANGELA_SMTP_USER, get_bloginfo( 'name' ), false );
 	$mailer->Sender = ROSANGELA_SMTP_USER;
-	if ( $original_from && strcasecmp( $original_from, ROSANGELA_SMTP_USER ) !== 0 && ! $mailer->getReplyToAddresses() ) {
+	if ( $original_from && 0 !== stripos( $original_from, 'wordpress@' ) && strcasecmp( $original_from, ROSANGELA_SMTP_USER ) !== 0 && ! $mailer->getReplyToAddresses() ) {
 		$mailer->addReplyTo( $original_from, get_bloginfo( 'name' ) );
 	}
 } );
