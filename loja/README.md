@@ -84,13 +84,6 @@ Mobile: home perf 80, product 88, shop 96; accessibility and best practices 100 
 
 Aparência > Personalizar > **Dados da loja**: announcement bar, WhatsApp, e-mail, Instagram, address, hours, legal name, CNPJ, max interest-free installments, minimum installment value, Pix discount %.
 
-## Before launch (still open)
+## Before launch
 
-- **Real products:** delete everything tagged `exemplo` (Produtos > filtrar por tag) and import the catalog from the ERP export (CSV) or the API integration.
-- **Payments:** install the Mercado Pago plugin, enter the credentials, enable Pix / crédito / débito / boleto, then **disable** "Pedido de teste" (cheque gateway).
-  - Pix discount: the theme applies the Pix % as a negative fee when the chosen gateway id contains `pix`. If the Mercado Pago plugin's own Pix discount is also set, the discount is applied twice — use only one (filter `rosangela_apply_pix_discount`).
-  - Installments shown on the site (`10x sem juros`, min R$ 50) are display only. They must match what is configured in the Mercado Pago account.
-- **Shipping:** "Envio pelos Correios (valor provisório)" is a flat R$ 35. Replace with real Correios rates (e.g. Melhor Envio plugin). Free-shipping threshold still unknown.
-- **Policies:** bracketed items (store e-mail, warranties, free-shipping value) await the client and their accountant.
-- **Autenticidade page:** describes certificate + serial number on the invoice; confirm the store really does this for every watch.
-- **ERP integration (Amazônia Sistemas):** waiting for API docs from the client's IT technician. Not in the current price.
+See [LANCAMENTO.md](LANCAMENTO.md): open items, launch-day steps (`bash loja/tools/lancar.sh`) and the shipping options.
