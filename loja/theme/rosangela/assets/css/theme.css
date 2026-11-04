@@ -505,7 +505,13 @@ p.stars a:hover ~ a::before, p.stars.selected a.active ~ a::before { content: "Â
   .shop_table td.actions .coupon { float: none; margin-bottom: 12px; }
   .shop_table td.actions .coupon input { flex: 1; width: auto; }
   .shop_table td.actions > .button { width: 100%; }
-  .cart_totals .shop_table_responsive td { display: block; text-align: left; }
+  /* cart totals: one "label â€¦ value" line per row (the th is the label, so no data-title copy) */
+  .cart_totals .shop_table_responsive tr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  .cart_totals .shop_table_responsive th { width: auto; border: 0; padding: 6px 0; }
+  .cart_totals .shop_table_responsive td { display: block; border: 0; padding: 6px 0; text-align: right; }
+  .cart_totals .shop_table_responsive td::before { content: none; }
+  .cart_totals .shop_table_responsive tr.shipping, .cart_totals .shop_table_responsive tr.woocommerce-shipping-totals { display: block; }
+  .cart_totals .shop_table_responsive tr.shipping td, .cart_totals .shop_table_responsive tr.woocommerce-shipping-totals td { text-align: left; }
 }
 @media (max-width: 782px) { .admin-bar .header { top: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

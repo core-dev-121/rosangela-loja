@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROSANGELA_VERSION', '1.5.6' );
+define( 'ROSANGELA_VERSION', '1.5.7' );
 define( 'ROSANGELA_DIR', get_template_directory() );
 define( 'ROSANGELA_URI', get_template_directory_uri() );
 
