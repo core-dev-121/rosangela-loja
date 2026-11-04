@@ -4,7 +4,7 @@ Rosangela Óptica e Relojoaria · Briefing técnico para o técnico de TI e para
 
 ## Objetivo
 
-Manter **estoque e preço iguais** no sistema da loja (Amazônia Sistemas: Lasius ou Partner) e na loja virtual, e **levar os pedidos do site para o sistema**:
+Manter **estoque e preço iguais** no sistema da loja (Amazônia Sistemas: **Partner**) e na loja virtual, e **levar os pedidos do site para o sistema**:
 
 - vendeu no balcão → o estoque baixa no site;
 - vendeu no site → o estoque baixa no sistema e o pedido aparece no sistema para emitir a nota fiscal.
@@ -25,11 +25,11 @@ Manter **estoque e preço iguais** no sistema da loja (Amazônia Sistemas: Lasiu
 | Precisa do sistema | Poder chamar uma API externa e receber webhooks | Uma API com consulta de estoque e criação de pedidos |
 | Atualização | Quase imediata | A cada 10–15 minutos |
 
-Se o sistema não tiver API, a alternativa é **exportar uma planilha** de produtos, preço e estoque e importar na loja. Essa importação já está pronta, mas a atualização não é automática.
+Se o sistema não tiver API, a alternativa é **exportar uma planilha** (Excel ou CSV) de produtos, preço e estoque e importar na loja. Essa importação já está pronta, mas a atualização não é automática. Nesse caso, é útil saber se o Partner consegue gerar essa exportação **todo dia, sozinho**.
 
 ## Perguntas para a Amazônia Sistemas
 
-1. A loja usa o **Lasius** ou o **Partner**?
+1. Qual é a **versão** do Partner que a loja usa (e é instalado no computador ou na nuvem)?
 2. O sistema tem **API** (REST/webservice)? Qual a URL base, como é a autenticação (token, OAuth) e onde está a documentação?
 3. Existe **ambiente de testes** (homologação) ou uma chave de teste?
 4. A API permite listar produtos com **código, preço e estoque**? De qual depósito ou loja vem o estoque?
