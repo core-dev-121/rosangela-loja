@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 function rosangela_info_fields() {
 	return array(
-		'announcement'      => array( __( 'Faixa de avisos (topo)', 'rosangela' ), 'Parcele em até 10x sem juros · 5% de desconto no Pix · Retire grátis na loja', 'text' ),
+		'announcement'      => array( __( 'Faixa de avisos (topo)', 'rosangela' ), 'Parcele em até 6x sem juros · 5% de desconto no Pix · Retire grátis na loja', 'text' ),
 		'whatsapp'          => array( __( 'WhatsApp (só números, com 55 e DDD)', 'rosangela' ), '556696972638', 'text' ),
 		'whatsapp_display'  => array( __( 'WhatsApp (como aparece no site)', 'rosangela' ), '(66) 9 9697-2638', 'text' ),
 		'email'             => array( __( 'E-mail de atendimento', 'rosangela' ), '', 'text' ),
@@ -19,7 +19,7 @@ function rosangela_info_fields() {
 		'legal_name'        => array( __( 'Razão social', 'rosangela' ), 'Hudson de Souza Sanches Ltda', 'text' ),
 		'cnpj'              => array( __( 'CNPJ', 'rosangela' ), '58.328.784/0001-61', 'text' ),
 		'since'             => array( __( 'Ano de fundação', 'rosangela' ), '2001', 'text' ),
-		'installments_max'  => array( __( 'Parcelas sem juros (máximo)', 'rosangela' ), '10', 'number' ),
+		'installments_max'  => array( __( 'Parcelas sem juros (máximo)', 'rosangela' ), '6', 'number' ),
 		'installment_min'   => array( __( 'Valor mínimo da parcela (R$)', 'rosangela' ), '50', 'number' ),
 		'pix_discount'      => array( __( 'Desconto no Pix (%) — 0 para não mostrar', 'rosangela' ), '5', 'number' ),
 		'ga4_id'            => array( __( 'Google Analytics 4 (ID G-XXXX) — carrega só após o aceite de cookies', 'rosangela' ), '', 'text' ),

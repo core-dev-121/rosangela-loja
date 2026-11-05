@@ -6,9 +6,9 @@ State on 2026-11-03: store live but hidden from Google (`blog_public=0`), Mercad
 
 | Item | What to do when Pedro answers |
 | --- | --- |
-| Installments and minimum installment | Aparência > Personalizar > Dados da loja (`installments_max`, `installment_min`) and the top announcement bar text. Set the same rule in the Mercado Pago account / card gateway. Display only: the site does not enforce it |
-| Pix discount | Same panel, `pix_discount` (0 hides it). Do not also set the Mercado Pago plugin's own Pix discount (it would apply twice) |
-| Shipping | See "Shipping" below. Replace the "Envio pelos Correios (valor provisório)" flat R$ 35 before launch |
+| Installments | **Decided 2026-11-05: up to 6x interest-free, min R$ 50; set live.** The site only displays it: Pedro must offer 6x sem juros in his Mercado Pago account (the plugin has no max-installments setting), or customers pay interest at checkout. Confirm before launch |
+| Pix discount | **Decided: 5%, set live** (theme fee when Pix is chosen). Do not also set the Mercado Pago plugin's own Pix discount (it would apply twice) |
+| Shipping | **Decided: free pickup + Correios with calculated price** (needs box size and a Melhor Envio account in the CNPJ). See "Shipping" below. Replace the "Envio pelos Correios (valor provisório)" flat R$ 35 before launch |
 | Free-shipping threshold | Shipping method option "free above" once a method is chosen |
 | Warranty / policies | Policy brackets in `politicas/politicas.md`, then `python politicas/build.py` and redeploy the pages |
 | Autenticidade page | Confirm the store really gives certificate + serial number on the invoice for every watch |
