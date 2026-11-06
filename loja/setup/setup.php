@@ -40,6 +40,7 @@ $rs_plugins = array(
 	'woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php',
 	'webp-uploads/load.php',
 	'woocommerce-mercadopago/woocommerce-mercadopago.php',
+	'melhor-envio-cotacao/melhor-envio-beta.php',
 );
 foreach ( $rs_plugins as $file ) {
 	$slug = dirname( $file );

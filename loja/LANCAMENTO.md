@@ -15,7 +15,8 @@ State on 2026-11-03: store live but hidden from Google (`blog_public=0`), Mercad
 
 ## B. Can be done before the answers
 
-- [ ] **Product package data.** No product has length/width/height yet and TF 3117's parent has no weight (the two variations have 0,3 kg). Real quotes need all four. Ask Pedro for the size of the box he uses for sunglasses, then set it on every product (importer column, or one `wp eval`). Weights are 0,1 to 0,35 kg: confirm 83433 (0,1 kg) is real, and add packaging weight.
+- [x] **Product package data** (2026-11-06): provisional standard box 20 × 12 × 8 cm, 0,5 kg (Pedro agreed; he is choosing a real box). Stored in option `rosangela_package`, applied to all products by `loja/tools/embalagem-remote.php` (`wp --user=1 eval-file ~/embalagem-remote.php L W H KG`), and the importer applies it to new products. Hidden from the product page.
+- [ ] **Melhor Envio** 3.0.8 installed and active on live (2026-11-06; checkout unchanged, no duplicate fields because the Brazil fields plugin is detected). Pedro connects his account at WooCommerce > Melhor Envio. Then: check quotes in cart/product page for a few CEPs, declared value/insurance on, then disable the flat-rate placeholder.
 - [ ] **Plugin updates** (auto-update is off): Cart Abandonment 2.2.2, Hostinger 3.0.80, LiteSpeed Cache 7.9.3. Update on the live site, then run the checks in D.
 - [ ] Give Pedro his own administrator user (his e-mail needed); stop using the shared login for him.
 - [ ] Put the final home banner and "A Loja" photos in when they arrive (the hero is still the drawn watch).

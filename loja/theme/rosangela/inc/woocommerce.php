@@ -259,6 +259,9 @@ add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
 add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
 add_filter( 'woocommerce_product_additional_information_heading', '__return_empty_string' );
 
+/* Weight and dimensions are the shipping box (for freight quotes), not the product: keep them out of "Especificações". */
+add_filter( 'wc_product_enable_dimensions_display', '__return_false' );
+
 add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
 	$args['posts_per_page'] = 4;
 	$args['columns']        = 4;

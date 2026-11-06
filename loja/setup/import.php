@@ -181,6 +181,22 @@ function ri_prices( WC_Product $product, $row ) {
 	if ( ! empty( $row['weight_g'] ) ) {
 		$product->set_weight( wc_format_decimal( $row['weight_g'] / 1000 ) );
 	}
+	ri_package( $product );
+}
+
+/**
+ * Standard shipping box (option rosangela_package: length/width/height in cm, weight in kg with the
+ * product inside). When set, it wins over the spreadsheet weight, because freight is quoted on the box.
+ */
+function ri_package( WC_Product $product ) {
+	$box = get_option( 'rosangela_package' );
+	if ( ! is_array( $box ) || empty( $box['weight'] ) ) {
+		return;
+	}
+	$product->set_length( $box['length'] );
+	$product->set_width( $box['width'] );
+	$product->set_height( $box['height'] );
+	$product->set_weight( $box['weight'] );
 }
 
 $ri_created = $ri_updated = 0;
@@ -197,6 +213,7 @@ foreach ( $ri_data['products'] as $p ) {
 	}
 	$is_new = ! $product->get_id();
 	ri_common( $product, $p, $ri_dir );
+	ri_package( $product );
 
 	if ( 'simple' === $want ) {
 		ri_prices( $product, $p );
